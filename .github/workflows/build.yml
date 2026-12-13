@@ -1,0 +1,26 @@
+name: Build PayPopup
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Unzip project
+        run: unzip -q ./*.zip
+      - name: Build
+        working-directory: paypopup-mod
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paypopup-jar
+          path: paypopup-mod/build/libs/paypopup-*.jar
